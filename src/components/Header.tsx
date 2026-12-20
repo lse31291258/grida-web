@@ -59,8 +59,8 @@ export default function Header() {
           ))}
         </nav>
 
-        <Link href="/estimate" className="cta" aria-label="무료 견적 받기">
-          <span className="pill">무료 견적</span>
+        <Link href="/estimate" className="cta" aria-label="무료 상담 받기">
+          <span className="pill">무료 상담</span>
           <span className="circle"><ArrowIcon /></span>
         </Link>
 
