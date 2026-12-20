@@ -364,9 +364,12 @@ a.card:hover { transform: translateY(-4px); }
   .logo b { font-size: 24px; }
   .logo small { display: none; }
   .mnav { display: none; }
-  .cta { margin-left: auto; }
-  .cta .pill { height: 46px; padding: 0 18px; border-radius: 16px; font-size: 15px; }
-  .cta .circle { display: none; }
+  .mainrow .cta { margin-left: auto; }
+  .mainrow .cta .pill { height: 46px; padding: 0 18px; border-radius: 16px; font-size: 15px; }
+  .mainrow .cta .circle { display: none; }
+  .acts .pill { height: 56px; padding: 0 24px; }
+  .acts .cta .circle { width: 56px; height: 56px; }
+  .acts { gap: 16px; }
   .menu-btn { display: inline-flex; }
   .panel {
     display: block; overflow: hidden; max-height: 0;
