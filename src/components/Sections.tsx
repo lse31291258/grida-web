@@ -114,7 +114,7 @@ export function ReviewList({ limit }: { limit?: number }) {
       <div className="empty">
         <h3>첫 후기를 기다리고 있어요</h3>
         <p>작업을 마친 고객님께 받은 실제 후기만 이곳에 올라와요. 첫 고객이 되어 주세요.</p>
-        <MoreLink href="/estimate">무료 견적 받기</MoreLink>
+        <MoreLink href="/estimate">무료 상담</MoreLink>
       </div>
     );
   }
@@ -139,8 +139,8 @@ export function CtaBand({ title = <>생각만 있으면 돼요.<br />나머지�
     <section className="band">
       <h2 className="h2" style={{ position: "relative", zIndex: 1 }}>{title}</h2>
       <div className="acts" style={{ marginTop: 0, position: "relative", zIndex: 1, animation: "none" }}>
-        <Link href="/estimate" className="cta" aria-label="무료 견적 받기">
-          <span className="pill">무료 견적 받기</span>
+        <Link href="/estimate" className="cta" aria-label="무료 상담 받기">
+          <span className="pill">무료 상담</span>
           <span className="circle"><ArrowIcon /></span>
         </Link>
         <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="textlink">

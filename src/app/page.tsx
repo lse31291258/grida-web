@@ -37,8 +37,8 @@ export default function Home() {
             기획안이 없어도 <b>카톡 한 번으로 시작</b>할 수 있어요.
           </p>
           <div className="acts">
-            <Link href="/estimate" className="cta" aria-label="무료 견적 받기">
-              <span className="pill">무료 견적 받기</span>
+            <Link href="/estimate" className="cta" aria-label="무료 상담 받기">
+              <span className="pill">무료 상담</span>
               <span className="circle"><ArrowIcon /></span>
             </Link>
             <MoreLink href="/portfolio">포트폴리오</MoreLink>
