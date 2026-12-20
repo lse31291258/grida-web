@@ -151,7 +151,9 @@ export const subscriptionPlans = [
 ] as const;
 
 /* ---------- 포트폴리오 ----------
- * 지금은 샘플 시안입니다. 실제 작업물이 생기면 sample: false 로 바꾸고 url 을 넣으세요.
+ * 실제 작업물은 public/portfolio 폴더에 캡처 사진을 넣고 image 에 경로를 적으세요.
+ * image 가 없으면 코드로 그린 샘플 화면이 보입니다. 샘플은 sample: true 로 표시됩니다.
+ * 목록 맨 위에 있는 작업물부터 메인 화면에 보입니다.
  */
 export type PortfolioItem = {
   id: string;
@@ -160,17 +162,28 @@ export type PortfolioItem = {
   industry: string;
   summary: string;
   tone: "red" | "yellow" | "blue" | "cream" | "dark";
+  image?: string;
   url?: string;
   sample: boolean;
 };
 
 export const portfolio: PortfolioItem[] = [
+  {
+    id: "hp-reading",
+    title: "해리포터 읽는 영어도서관",
+    kind: "website",
+    industry: "영어학원·교육",
+    summary: "원서 읽기 학원의 소개, 프로그램, 성과, 학부모 후기, 상담 안내",
+    tone: "dark",
+    image: "/portfolio/hp-reading.webp",
+    url: "https://hpreading.com",
+    sample: false,
+  },
   { id: "cafe", title: "동네 카페 브랜드 사이트", kind: "website", industry: "카페·음식점", summary: "메뉴, 매장 사진, 오시는 길을 한 페이지에", tone: "yellow", sample: true },
   { id: "clinic", title: "필라테스 스튜디오", kind: "website", industry: "운동·뷰티", summary: "수업 시간표와 상담 예약 문의", tone: "blue", sample: true },
   { id: "wedding-a", title: "봄날 모바일 청첩장", kind: "wedding", industry: "청첩장", summary: "사진 갤러리와 참석 여부 받기", tone: "cream", sample: true },
   { id: "studio", title: "인테리어 시공사", kind: "website", industry: "건축·인테리어", summary: "시공 사례 게시판과 견적 문의", tone: "dark", sample: true },
   { id: "wedding-b", title: "클래식 모바일 청첩장", kind: "wedding", industry: "청첩장", summary: "흑백 사진과 배경 음악", tone: "red", sample: true },
-  { id: "academy", title: "영어 학원 홈페이지", kind: "website", industry: "교육", summary: "강사 소개, 커리큘럼, 공지 게시판", tone: "cream", sample: true },
 ];
 
 /* ---------- 고객 후기 ----------

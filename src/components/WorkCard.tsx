@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { PortfolioItem } from "@/lib/site";
 import { SiteMock, WeddingMock } from "./Mosaic";
 
@@ -12,8 +13,16 @@ const accents: Record<PortfolioItem["tone"], string> = {
 export function WorkCard({ item }: { item: PortfolioItem }) {
   const body = (
     <>
-      <div className={`thumb cell solid ${item.tone}`}>
-        {item.kind === "wedding" ? (
+      <div className={`thumb cell ${item.image ? "photo" : "solid"} ${item.tone}`}>
+        {item.image ? (
+          <Image
+            src={item.image}
+            alt={`${item.title} 홈페이지 첫 화면`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px"
+            style={{ objectFit: "cover", objectPosition: "top" }}
+          />
+        ) : item.kind === "wedding" ? (
           <WeddingMock names="신랑 ♥ 신부" date="2027. 05. 15 SAT" />
         ) : (
           <SiteMock accent={accents[item.tone]} layout={item.id.length % 2 ? "a" : "b"} />
@@ -25,7 +34,7 @@ export function WorkCard({ item }: { item: PortfolioItem }) {
           <span className="chip">{item.industry}</span>
           {item.sample && <span className="chip">샘플 시안</span>}
         </div>
-        <h3>{item.title}</h3>
+        <h3>{item.title}{item.url && <span aria-hidden="true"> ↗</span>}</h3>
         <p>{item.summary}</p>
       </div>
     </>
