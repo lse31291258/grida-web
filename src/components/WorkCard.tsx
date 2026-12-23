@@ -20,7 +20,7 @@ export function WorkCard({ item }: { item: PortfolioItem }) {
             alt={`${item.title} 홈페이지 첫 화면`}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px"
-            style={{ objectFit: "cover", objectPosition: "top" }}
+            style={{ objectFit: "cover", objectPosition: item.imagePosition ?? "top" }}
           />
         ) : item.kind === "wedding" ? (
           <WeddingMock names="신랑 ♥ 신부" date="2027. 05. 15 SAT" />

@@ -163,6 +163,8 @@ export type PortfolioItem = {
   summary: string;
   tone: "red" | "yellow" | "blue" | "cream" | "dark";
   image?: string;
+  /** 카드에서 보여줄 사진 위치 (기본: 위쪽 가운데) */
+  imagePosition?: string;
   url?: string;
   sample: boolean;
 };
@@ -177,6 +179,17 @@ export const portfolio: PortfolioItem[] = [
     tone: "dark",
     image: "/portfolio/hp-reading.webp",
     url: "https://hpreading.com",
+    sample: false,
+  },
+  {
+    id: "chaekhim",
+    title: "책힘쌤 독서논술국어",
+    kind: "website",
+    industry: "독서논술·교육",
+    summary: "수업 안내, 시간표, 특강, 갤러리, 상담 신청",
+    tone: "cream",
+    image: "/portfolio/chaekhim.webp",
+    imagePosition: "left top",
     sample: false,
   },
   { id: "cafe", title: "동네 카페 브랜드 사이트", kind: "website", industry: "카페·음식점", summary: "메뉴, 매장 사진, 오시는 길을 한 페이지에", tone: "yellow", sample: true },
