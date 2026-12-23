@@ -430,3 +430,6 @@ a.card:hover { transform: translateY(-4px); }
 .work .thumb.photo { background: #e9e6df; }
 a.work { transition: transform 0.4s var(--quart); }
 a.work:hover { transform: translateY(-4px); }
+/* 흐르는 타일의 작업물 사진 */
+.grid .cell.photo { background: #fff; }
+.grid .cell.photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--rule); pointer-events: none; }
