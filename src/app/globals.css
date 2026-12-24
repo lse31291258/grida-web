@@ -204,12 +204,6 @@ img { max-width: 100%; display: block; }
 .mock .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 .mock .row .blk { height: 34px; }
 
-/* phone (wedding) */
-.phone { position: absolute; top: 18px; bottom: -40px; left: 50%; width: 62%; transform: translateX(-50%); border-radius: 22px; background: #fff; border: 5px solid var(--ink); overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 12px; text-align: center; }
-.phone .pic { width: 100%; height: 92px; border-radius: 10px; background: linear-gradient(160deg, #e9d7cf, #c9a89a); }
-.phone .names { font-weight: 800; font-size: 13px; letter-spacing: -0.02em; color: var(--ink); }
-.phone .date { font-size: 10px; color: var(--muted); }
-.phone .ln2 { height: 5px; width: 70%; border-radius: 3px; background: #e3e0d8; }
 
 /* ============ Sections ============ */
 .sec { padding: clamp(72px, 10vw, 140px) var(--gutter); }
@@ -222,6 +216,7 @@ img { max-width: 100%; display: block; }
 .dark-sec .sub, .dark-sec .eyebrow { color: rgba(255,255,255,.6); }
 
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 641px) { .cards.two { grid-template-columns: 1fr 1fr; } }
 .card {
   position: relative; border-radius: var(--r); padding: 30px; overflow: hidden;
   background: #fff; box-shadow: inset 0 0 0 1px var(--line);
@@ -306,9 +301,6 @@ a.card:hover { transform: translateY(-4px); }
 .kakao-float svg { width: 24px; height: 24px; }
 
 /* portfolio grid */
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
-.filters button { height: 42px; padding: 0 18px; border-radius: 99px; border: 0; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); font-weight: 700; }
-.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
 .works { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
 .work { border-radius: var(--r); overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
 .work .thumb { position: relative; aspect-ratio: 4 / 3.4; }

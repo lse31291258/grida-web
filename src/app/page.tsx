@@ -13,11 +13,7 @@ const services = [
     text: "가게, 회사, 개인 브랜드를 위한 반응형 홈페이지. 기획부터 도메인 연결까지 맡겨 주세요.",
   },
   {
-    href: "/wedding", tone: "yellow", no: "02", title: "모바일 청첩장",
-    text: "사진 갤러리, 지도, 계좌 안내, 참석 여부 받기까지. 카톡으로 바로 보내는 청첩장.",
-  },
-  {
-    href: "/subscription", tone: "blue", no: "03", title: "수정 구독 서비스",
+    href: "/subscription", tone: "blue", no: "02", title: "수정 구독 서비스",
     text: "공지, 메뉴, 가격, 사진이 바뀔 때마다 카톡으로 요청하세요. 매달 정해진 금액으로 고쳐 드려요.",
   },
 ];
@@ -33,7 +29,7 @@ export default function Home() {
             <span className="ln"><span><em>그리다.</em></span></span>
           </h1>
           <p className="lead">
-            홈페이지 제작부터 모바일 청첩장, 매달 수정 관리까지.
+            홈페이지 제작부터 매달 수정 관리까지.
             기획안이 없어도 <b>카톡 한 번으로 시작</b>할 수 있어요.
           </p>
           <div className="acts">
@@ -49,8 +45,8 @@ export default function Home() {
 
       <section className="sec">
         <div className="wrap">
-          <SecHead eyebrow="Services" title={<>필요한 만큼만,<br />세 가지 서비스</>} />
-          <div className="cards">
+          <SecHead eyebrow="Services" title={<>필요한 만큼만,<br />두 가지 서비스</>} />
+          <div className="cards two">
             {services.map((s) => (
               <Link key={s.href} href={s.href} className={`card ${s.tone}`}>
                 <span className="big">{s.no}</span>

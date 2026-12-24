@@ -4,14 +4,13 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { KakaoIcon } from "@/components/Icons";
 import {
-  site, subscriptionPlans, webExtras, webPackages, weddingPlans, won,
+  site, subscriptionPlans, webExtras, webPackages, won,
 } from "@/lib/site";
 
-type Service = "website" | "wedding" | "subscription";
+type Service = "website" | "subscription";
 
 const services: { id: Service; name: string; desc: string }[] = [
   { id: "website", name: "홈페이지 제작", desc: "새 홈페이지가 필요해요" },
-  { id: "wedding", name: "모바일 청첩장", desc: "청첩장을 만들고 싶어요" },
   { id: "subscription", name: "수정 구독", desc: "기존 사이트를 관리받고 싶어요" },
 ];
 
@@ -37,12 +36,11 @@ export default function Calculator() {
   const params = useSearchParams();
   const initial = params.get("service");
   const [service, setService] = useState<Service>(
-    initial === "wedding" || initial === "subscription" ? initial : "website",
+    initial === "subscription" ? initial : "website",
   );
   const [pkg, setPkg] = useState<string>("standard");
   const [extraPages, setExtraPages] = useState(0);
   const [extras, setExtras] = useState<string[]>([]);
-  const [wedding, setWedding] = useState<string>("premium");
   const [sub, setSub] = useState<string>("basic");
   const [timeline, setTimeline] = useState(timelines[1]);
   const [name, setName] = useState("");
@@ -69,17 +67,13 @@ export default function Calculator() {
         total += x.price;
         lines.push({ label: x.name, price: won(x.price) });
       }
-    } else if (service === "wedding") {
-      const p = weddingPlans.find((x) => x.id === wedding)!;
-      total += p.price;
-      lines.push({ label: `모바일 청첩장 ${p.name}`, price: won(p.price) });
     } else {
       const p = subscriptionPlans.find((x) => x.id === sub)!;
       total += p.price;
       lines.push({ label: `수정 구독 ${p.name}`, price: `${won(p.price)} / 월` });
     }
     return { lines, total, consult };
-  }, [service, pkg, extraPages, extras, wedding, sub]);
+  }, [service, pkg, extraPages, extras, sub]);
 
   const totalText =
     service === "subscription"
@@ -188,17 +182,6 @@ export default function Calculator() {
           </>
         )}
 
-        {service === "wedding" && (
-          <fieldset>
-            <legend><span>02</span>청첩장 구성을 골라주세요</legend>
-            <div className="opts">
-              {weddingPlans.map((p) => (
-                <Opt key={p.id} name="wedding" checked={wedding === p.id} onChange={() => setWedding(p.id)} title={`${p.name} · ${won(p.price)}`} sub={p.summary} />
-              ))}
-            </div>
-          </fieldset>
-        )}
-
         {service === "subscription" && (
           <fieldset>
             <legend><span>02</span>요금제를 골라주세요</legend>
@@ -222,7 +205,7 @@ export default function Calculator() {
           </div>
           <div className="field">
             <label htmlFor="est-memo">
-              {service === "wedding" ? "예식 날짜와 요청 사항" : service === "subscription" ? "현재 홈페이지 주소와 요청 사항" : "업종, 참고 사이트, 요청 사항"}
+              {service === "subscription" ? "현재 홈페이지 주소와 요청 사항" : "업종, 참고 사이트, 요청 사항"}
             </label>
             <textarea id="est-memo" value={memo} onChange={(e) => setMemo(e.target.value)} />
           </div>

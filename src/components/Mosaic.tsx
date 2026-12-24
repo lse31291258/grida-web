@@ -1,13 +1,11 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 
 type Tone = "red" | "yellow" | "blue" | "cream" | "dark";
 
 type CellDef =
   | { type: "solid"; tone: Tone; label?: string; small?: string; num?: string }
   /** 실제 작업물 캡처. src 는 public 폴더 기준 경로, position 은 보여줄 위치(기본: 위쪽) */
-  | { type: "photo"; src: string; position?: string }
-  | { type: "wedding"; tone: Tone; names: string; date: string };
+  | { type: "photo"; src: string; position?: string };
 
 /** 사이트 화면 모양 미니 목업 (실제 작업물 사진이 생기면 이미지로 교체) */
 export function SiteMock({ accent, layout = "a" }: { accent: string; layout?: "a" | "b" }) {
@@ -41,19 +39,6 @@ export function SiteMock({ accent, layout = "a" }: { accent: string; layout?: "a
   );
 }
 
-export function WeddingMock({ names, date }: { names: string; date: string }) {
-  return (
-    <div className="phone" aria-hidden="true">
-      <div className="date">WEDDING INVITATION</div>
-      <div className="pic" />
-      <div className="names">{names}</div>
-      <div className="date">{date}</div>
-      <div className="ln2" />
-      <div className="ln2" style={{ width: "50%" }} />
-    </div>
-  );
-}
-
 function Cell({ def }: { def: CellDef }) {
   if (def.type === "photo") {
     return (
@@ -69,23 +54,17 @@ function Cell({ def }: { def: CellDef }) {
       </div>
     );
   }
-  let inner: ReactNode = null;
-  if (def.type === "solid") {
-    inner = (
-      <>
-        {def.num && <span className="num">{def.num}</span>}
-        {def.label && (
-          <span className="tag">
-            {def.small && <small>{def.small}</small>}
-            {def.label}
-          </span>
-        )}
-      </>
-    );
-  } else {
-    inner = <WeddingMock names={def.names} date={def.date} />;
-  }
-  return <div className={`cell solid ${def.tone}`}>{inner}</div>;
+  return (
+    <div className={`cell solid ${def.tone}`}>
+      {def.num && <span className="num">{def.num}</span>}
+      {def.label && (
+        <span className="tag">
+          {def.small && <small>{def.small}</small>}
+          {def.label}
+        </span>
+      )}
+    </div>
+  );
 }
 
 const columns: { cls: string; cells: CellDef[] }[] = [
@@ -94,7 +73,7 @@ const columns: { cls: string; cells: CellDef[] }[] = [
     cells: [
       { type: "solid", tone: "red", small: "SERVICE 01", label: "홈페이지 제작" },
       { type: "photo", src: "/mosaic/hp-library.webp" },
-      { type: "wedding", tone: "blue", names: "민준 ♥ 서연", date: "2027. 05. 15 SAT" },
+      { type: "solid", tone: "blue", small: "RESPONSIVE", label: "PC·모바일 모두" },
       { type: "solid", tone: "dark", num: "05", label: "단계로 끝나는 제작" },
       { type: "photo", src: "/mosaic/chaekhim-class.webp", position: "bottom" },
     ],
@@ -102,10 +81,10 @@ const columns: { cls: string; cells: CellDef[] }[] = [
   {
     cls: "c2",
     cells: [
-      { type: "solid", tone: "yellow", small: "SERVICE 02", label: "모바일 청첩장" },
+      { type: "solid", tone: "yellow", small: "SERVICE 02", label: "매달 수정 구독" },
       { type: "photo", src: "/mosaic/chaekhim-main.png" },
       { type: "solid", tone: "cream", small: "FREE", label: "첫 화면 시안 무료" },
-      { type: "wedding", tone: "red", names: "지훈 ♥ 하은", date: "2027. 10. 09 SAT" },
+      { type: "solid", tone: "red", small: "CONTACT", label: "카톡·전화 문의 버튼" },
       { type: "photo", src: "/mosaic/hp-learn.webp" },
     ],
   },
@@ -113,10 +92,10 @@ const columns: { cls: string; cells: CellDef[] }[] = [
     cls: "c3",
     cells: [
       { type: "photo", src: "/mosaic/hp-reviews.webp" },
-      { type: "solid", tone: "blue", small: "SERVICE 03", label: "매달 수정 구독" },
+      { type: "solid", tone: "blue", small: "DOMAIN", label: "내 도메인 연결" },
       { type: "photo", src: "/mosaic/chaekhim-class.webp" },
       { type: "solid", tone: "yellow", small: "KAKAO", label: "카톡으로 바로 견적" },
-      { type: "wedding", tone: "dark", names: "도윤 ♥ 유나", date: "2027. 03. 20 SAT" },
+      { type: "solid", tone: "dark", small: "SEARCH", label: "검색 노출 설정" },
     ],
   },
 ];

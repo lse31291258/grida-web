@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { PortfolioItem } from "@/lib/site";
-import { SiteMock, WeddingMock } from "./Mosaic";
+import { SiteMock } from "./Mosaic";
 
 const accents: Record<PortfolioItem["tone"], string> = {
   red: "#f9f6f1",
@@ -22,15 +22,13 @@ export function WorkCard({ item }: { item: PortfolioItem }) {
             sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 400px"
             style={{ objectFit: "cover", objectPosition: item.imagePosition ?? "top" }}
           />
-        ) : item.kind === "wedding" ? (
-          <WeddingMock names="신랑 ♥ 신부" date="2027. 05. 15 SAT" />
         ) : (
           <SiteMock accent={accents[item.tone]} layout={item.id.length % 2 ? "a" : "b"} />
         )}
       </div>
       <div className="info">
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <span className="chip">{item.kind === "wedding" ? "모바일 청첩장" : "홈페이지"}</span>
+          <span className="chip">홈페이지</span>
           <span className="chip">{item.industry}</span>
           {item.sample && <span className="chip">샘플 시안</span>}
         </div>

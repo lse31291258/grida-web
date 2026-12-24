@@ -21,12 +21,12 @@ const latin = Archivo({
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.brand} | 홈페이지 제작 · 모바일 청첩장`,
+    default: `${site.brand} | 홈페이지 제작 · 수정 구독`,
     template: `%s | ${site.brand}`,
   },
   description: site.description,
   openGraph: {
-    title: `${site.brand} | 홈페이지 제작 · 모바일 청첩장`,
+    title: `${site.brand} | 홈페이지 제작 · 수정 구독`,
     description: site.description,
     locale: "ko_KR",
     type: "website",

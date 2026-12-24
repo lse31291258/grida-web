@@ -9,7 +9,7 @@ export const site = {
   brandEn: "GRIDA",
   tagline: "브랜드를 그리는 홈페이지 스튜디오",
   description:
-    "홈페이지 제작, 모바일 청첩장, 홈페이지 수정 구독까지. 기획안이 없어도 카톡 한 번으로 시작하세요.",
+    "홈페이지 제작부터 매달 수정 구독까지. 기획안이 없어도 카톡 한 번으로 시작하세요.",
   // TODO: 카카오톡 채널 1:1 채팅 주소로 바꾸세요. 예) https://pf.kakao.com/_abcde/chat
   kakaoUrl: "https://pf.kakao.com/_TODO/chat",
   // TODO: 실제 연락처로 바꾸세요.
@@ -26,7 +26,6 @@ export const site = {
 export const nav = [
   { href: "/portfolio", label: "포트폴리오" },
   { href: "/website", label: "홈페이지 제작" },
-  { href: "/wedding", label: "모바일 청첩장" },
   { href: "/subscription", label: "구독 서비스" },
   { href: "/reviews", label: "고객 후기" },
 ];
@@ -100,31 +99,6 @@ export const webExtras = [
   { id: "logo", name: "간단한 로고 제작", price: 100000, unit: "" },
 ] as const;
 
-export const weddingPlans = [
-  {
-    id: "simple",
-    name: "심플",
-    price: 50000,
-    summary: "꼭 필요한 정보만 깔끔하게",
-    features: ["예식 정보·지도", "연락하기·계좌 안내", "사진 10장"],
-  },
-  {
-    id: "premium",
-    name: "프리미엄",
-    price: 90000,
-    summary: "가장 많이 고르는 구성",
-    features: ["심플 전체 포함", "사진 30장 갤러리", "방명록", "참석 여부(RSVP) 받기", "배경 음악"],
-    featured: true,
-  },
-  {
-    id: "custom",
-    name: "맞춤 디자인",
-    price: 150000,
-    summary: "두 사람만의 디자인으로 새로 제작",
-    features: ["프리미엄 전체 포함", "맞춤 디자인", "영상 삽입", "카톡 공유 미리보기 꾸미기"],
-  },
-] as const;
-
 export const subscriptionPlans = [
   {
     id: "lite",
@@ -158,7 +132,6 @@ export const subscriptionPlans = [
 export type PortfolioItem = {
   id: string;
   title: string;
-  kind: "website" | "wedding";
   industry: string;
   summary: string;
   tone: "red" | "yellow" | "blue" | "cream" | "dark";
@@ -173,7 +146,6 @@ export const portfolio: PortfolioItem[] = [
   {
     id: "hp-reading",
     title: "해리포터 읽는 영어도서관",
-    kind: "website",
     industry: "영어학원·교육",
     summary: "원서 읽기 학원의 소개, 프로그램, 성과, 학부모 후기, 상담 안내",
     tone: "dark",
@@ -184,7 +156,6 @@ export const portfolio: PortfolioItem[] = [
   {
     id: "chaekhim",
     title: "책힘쌤 독서논술국어",
-    kind: "website",
     industry: "독서논술·교육",
     summary: "수업 안내, 시간표, 특강, 갤러리, 상담 신청",
     tone: "cream",
@@ -192,11 +163,9 @@ export const portfolio: PortfolioItem[] = [
     imagePosition: "left top",
     sample: false,
   },
-  { id: "cafe", title: "동네 카페 브랜드 사이트", kind: "website", industry: "카페·음식점", summary: "메뉴, 매장 사진, 오시는 길을 한 페이지에", tone: "yellow", sample: true },
-  { id: "clinic", title: "필라테스 스튜디오", kind: "website", industry: "운동·뷰티", summary: "수업 시간표와 상담 예약 문의", tone: "blue", sample: true },
-  { id: "wedding-a", title: "봄날 모바일 청첩장", kind: "wedding", industry: "청첩장", summary: "사진 갤러리와 참석 여부 받기", tone: "cream", sample: true },
-  { id: "studio", title: "인테리어 시공사", kind: "website", industry: "건축·인테리어", summary: "시공 사례 게시판과 견적 문의", tone: "dark", sample: true },
-  { id: "wedding-b", title: "클래식 모바일 청첩장", kind: "wedding", industry: "청첩장", summary: "흑백 사진과 배경 음악", tone: "red", sample: true },
+  { id: "cafe", title: "동네 카페 브랜드 사이트", industry: "카페·음식점", summary: "메뉴, 매장 사진, 오시는 길을 한 페이지에", tone: "yellow", sample: true },
+  { id: "clinic", title: "필라테스 스튜디오", industry: "운동·뷰티", summary: "수업 시간표와 상담 예약 문의", tone: "blue", sample: true },
+  { id: "studio", title: "인테리어 시공사", industry: "건축·인테리어", summary: "시공 사례 게시판과 견적 문의", tone: "dark", sample: true },
 ];
 
 /* ---------- 고객 후기 ----------
@@ -227,7 +196,6 @@ export const faqs = [
   { q: "제작 후 매달 내는 비용이 있나요?", a: "필수 비용은 도메인 비용(연 1.5~2만 원 정도)뿐이에요. 수정이 자주 필요하시면 구독 서비스를 선택하실 수 있어요." },
   { q: "구독을 해지하면 홈페이지는 어떻게 되나요?", a: "홈페이지는 그대로 유지돼요. 해지 후에는 수정이 필요할 때마다 건별로 요청하시면 돼요." },
   { q: "도메인과 소스는 누구 명의인가요?", a: "도메인은 고객님 명의로 등록하고, 완성된 소스도 요청하시면 전달해 드려요." },
-  { q: "청첩장은 결혼식 후 언제까지 볼 수 있나요?", a: "예식일 기준 6개월 동안 유지되고, 원하시면 연장해 드려요." },
 ];
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
